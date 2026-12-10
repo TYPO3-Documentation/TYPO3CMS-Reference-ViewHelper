@@ -63,7 +63,7 @@ example of type `Input <https://docs.typo3.org/permalink/t3tca:columns-input-ren
     ..  group-tab:: Fluid
 
         ..  code-block:: html
-            :caption: EXT:my_sitepackage/Resources/Private/Templates/Content/MyContentElement.fluid.html
+            :caption: EXT:my_sitepackage/Resources/Private/Templates/Content/MyContentElement.html
 
             <f:render.text record="{record}" field="my_title" />
             or
@@ -107,7 +107,7 @@ TCA configuration.
     ..  group-tab:: Fluid
 
         ..  code-block:: html
-            :caption: EXT:my_sitepackage/Resources/Private/Templates/Content/MyContentElement.fluid.html
+            :caption: EXT:my_sitepackage/Resources/Private/Templates/Content/MyContentElement.html
 
             <f:render.text record="{record}" field="tx_mysitepackage_my_richtext" />
 
@@ -143,7 +143,7 @@ happens to be missing in a particular record, setting the boolean argument
 :html:`null` instead of an exception.
 
 ..  code-block:: html
-    :caption: SharedHeader.fluid.html
+    :caption: SharedHeader.html
 
     <f:variable name="header">{record -> f:render.text(field: 'header', optional: true)}</f:variable>
 
@@ -174,7 +174,7 @@ Usage with an Extbase model (property name differs from database field name):
     ..  group-tab:: Fluid
 
         ..  code-block:: html
-            :caption: EXT:my_extension/Resources/Private/Templates/MyController/MyAction.fluid.html
+            :caption: EXT:my_extension/Resources/Private/Templates/MyController/MyAction.html
 
             <!-- Use the field name from the TCA not from the model: -->
             <f:render.text record="{myModel}" field="my_link_text" />
