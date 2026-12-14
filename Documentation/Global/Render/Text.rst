@@ -9,7 +9,7 @@
 Render.text ViewHelper `<f:render.text>`
 ========================================
 
-..  versionadded:: 13.4.29
+..  versionadded:: 13.4.29, 14.2
     :changelog: feature-109808-1775756093
 
 ..  typo3:viewhelper:: render.text
