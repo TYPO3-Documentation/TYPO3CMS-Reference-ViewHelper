@@ -147,10 +147,10 @@ Template 1 just defines some content:
         <header>My Special header</header>
     </f:section>
     <f:section name="Breadcrumb">
-        <f:render partial="Navigation/Breadcrumb" arguments="{_all}">
+        <f:render partial="Navigation/Breadcrumb" arguments="{_all}"/>
     </f:section>
     <f:section name="Main">
-        <main>Main content of Template 1</main>
+        <main>Main content of Template 2</main>
     </f:section>
 
 ..  _typo3-fluid-render-section-partial:
