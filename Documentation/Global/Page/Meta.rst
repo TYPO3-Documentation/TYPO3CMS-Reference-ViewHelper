@@ -99,16 +99,33 @@ sub-properties like dimensions or alternative text.
 Define custom meta tag types
 ----------------------------
 
-Custom meta tags can be defined by explicitly specifying the meta tag type
-attribute.
+The argument `type` sets the attribute that holds the property name:
+`name`, `property` or `http-equiv`.
+
+`type` works only for a property that no special meta tag manager handles.
+TYPO3 gives such a property to the generic meta tag manager, and this manager
+uses `type`. Without `type`, the generic manager uses `name`.
 
 ..  code-block:: html
     :caption: EXT:my_extension/Resources/Private/Templates/Item/Show.fluid.html
 
-    <f:page.meta property="author" type="name">John Doe</f:page.meta>
-    <f:page.meta property="robots" type="name">
-        index, follow
-    </f:page.meta>
+    <f:page.meta property="fb:app_id" type="property">1234567890</f:page.meta>
+    <f:page.meta property="x-dns-prefetch-control"
+                 type="http-equiv">off</f:page.meta>
+
+The example renders these meta tags:
+
+..  code-block:: html
+
+    <meta property="fb:app_id" content="1234567890">
+    <meta http-equiv="x-dns-prefetch-control" content="off">
+
+A special meta tag manager handles many known properties. Examples are
+`description`, `robots` and `author` (the HTML5 meta tag manager), and `og:*`
+and `twitter:*` (the managers of the system extension `typo3/cms-seo`). For
+these properties, the manager sets the attribute itself and ignores `type`.
+For example, :fluid:`<f:page.meta property="robots" type="http-equiv">`
+renders :html:`<meta name="robots" …>`.
 
 
 ..  _typo3-fluid-page-meta-example-replace:
@@ -135,8 +152,6 @@ data that reflects the rendered content accurately.
 
 Arguments of the `<f:page.meta>` ViewHelper
 ===========================================
-
-..  include:: /_Includes/_ArbitraryArguments.rst.txt
 
 ..  typo3:viewhelper:: page.meta
     :source: /Global.json
