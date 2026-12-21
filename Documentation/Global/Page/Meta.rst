@@ -99,12 +99,8 @@ sub-properties like dimensions or alternative text.
 Define custom meta tag types
 ----------------------------
 
-The argument `type` sets the attribute that holds the property name:
+Use the argument `type` to choose the attribute that holds the property name:
 `name`, `property` or `http-equiv`.
-
-`type` works only for a property that no special meta tag manager handles.
-TYPO3 gives such a property to the generic meta tag manager, and this manager
-uses `type`. Without `type`, the generic manager uses `name`.
 
 ..  code-block:: html
     :caption: EXT:my_extension/Resources/Private/Templates/Item/Show.fluid.html
@@ -119,6 +115,11 @@ The example renders these meta tags:
 
     <meta property="fb:app_id" content="1234567890">
     <meta http-equiv="x-dns-prefetch-control" content="off">
+
+`type` works only for a property that no special
+`meta tag manager <https://docs.typo3.org/permalink/t3coreapi:metatagapi>`_
+handles. TYPO3 gives such a property to the generic meta tag manager. This
+manager uses `type`, or `name` when `type` is missing.
 
 A special meta tag manager handles many known properties. Examples are
 `description`, `robots` and `author` (the HTML5 meta tag manager), and `og:*`
