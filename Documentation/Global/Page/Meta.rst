@@ -99,8 +99,8 @@ sub-properties like dimensions or alternative text.
 Define custom meta tag types
 ----------------------------
 
-Use the argument `type` to choose the attribute that holds the property name:
-`name`, `property` or `http-equiv`.
+The `type` argument determines which attribute of the meta tag contains the
+property name: `name`, `property` or `http-equiv`.
 
 ..  code-block:: html
     :caption: EXT:my_extension/Resources/Private/Templates/Item/Show.fluid.html
@@ -116,17 +116,17 @@ The example renders these meta tags:
     <meta property="fb:app_id" content="1234567890">
     <meta http-equiv="x-dns-prefetch-control" content="off">
 
-`type` works only for a property that no special
-`meta tag manager <https://docs.typo3.org/permalink/t3coreapi:metatagapi>`_
-handles. TYPO3 gives such a property to the generic meta tag manager. This
-manager uses `type`, or `name` when `type` is missing.
+The `type` argument is only used for properties that do not have a special
+`meta tag manager <https://docs.typo3.org/permalink/t3coreapi:metatagapi>`_. TYPO3
+passes these properties to the generic meta tag manager, which uses the attribute
+in `type`, or `name` if `type` is missing.
 
-A special meta tag manager handles many known properties. Examples are
-`description`, `robots` and `author` (the HTML5 meta tag manager), and `og:*`
-and `twitter:*` (the managers of the system extension `typo3/cms-seo`). For
-these properties, the manager sets the attribute itself and ignores `type`.
-For example, :fluid:`<f:page.meta property="robots" type="http-equiv">`
-renders :html:`<meta name="robots" …>`.
+Many known properties have a special meta tag manager. For example,
+`description`, `robots` and `author` are handled by the HTML5 meta tag manager,
+and `og:*` and `twitter:*` by the managers in the `typo3/cms-seo` system
+extension. These managers set the attribute themselves and ignore `type`, so
+:fluid:`<f:page.meta property="robots" type="http-equiv">` renders
+:html:`<meta name="robots" …>`.
 
 
 ..  _typo3-fluid-page-meta-example-replace:
