@@ -209,14 +209,15 @@ Intercepting the rendering of text fields via an event
 ..  versionadded:: 14.3.10
     :changelog: feature-111159-render-text-event
 
-A listener to the
+Rather than overriding the Viewhelper, you can listen to the
 `BeforeRenderTextEvent <https://docs.typo3.org/permalink/t3coreapi:beforerendertextevent>`_
-can render a text field itself, for example to add controls for inline editing.
-You do not need to override the ViewHelper for this.
+to render a text field, for example if you want to add an edit button or make the text
+editable directly on the page.
 
-The ViewHelper outputs the HTML of the listener without escaping or sanitizing
-it, so the listener has to do this itself. If no listener provides HTML, the
-ViewHelper renders the field as usual.
+The HTML provided by the listener is output as is. The listener must therefore
+escape or sanitize any untrusted content, such as a field value, to prevent
+cross-site scripting (XSS). If no listeners provide HTML, the ViewHelper renders
+the field as normal.
 
 ..  _typo3-fluid-render-text-arguments:
 
