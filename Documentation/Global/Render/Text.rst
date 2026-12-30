@@ -201,6 +201,24 @@ use ViewHelpers like :fluid:`<f:format.html>{myModel.mySpecialRichText}</f:forma
 if formatting is required, or output them directly:
 :fluid:`{record.mySpecialText}` if no formatting is needed.
 
+..  _typo3-fluid-render-text-event:
+
+Intercepting the rendering of text fields via an event
+======================================================
+
+..  versionadded:: 14.3.10
+    :changelog: feature-111159-render-text-event
+
+Rather than overriding the Viewhelper, you can listen to the
+`BeforeRenderTextEvent <https://docs.typo3.org/permalink/t3coreapi:beforerendertextevent>`_
+to render a text field, for example if you want to add an edit button or make the text
+editable directly on the page.
+
+The HTML provided by the listener is output as is. The listener must therefore
+escape or sanitize any untrusted content, such as a field value, to prevent
+cross-site scripting (XSS). If no listeners provide HTML, the ViewHelper renders
+the field as normal.
+
 ..  _typo3-fluid-render-text-arguments:
 
 Arguments of the `<f:render.text>` ViewHelper
