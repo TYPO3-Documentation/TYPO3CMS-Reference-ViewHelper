@@ -29,7 +29,7 @@ Translate ViewHelper `<f:translate>`
         Translation domain syntax is the **recommended** and **future-proof** way
         to reference translations.
 
-        The older `LLL:` and `extension` arguments are still valid for
+        The older `LLL:` and `extensionName` arguments are still valid for
         **backward compatibility**.
 
         All existing syntax remains fully supported, ensuring backward
@@ -64,9 +64,10 @@ There are two equivalent ways to use domains:
         <f:translate id="my_extension.messages:greeting.hello" />
 
 *   The **domain** syntax is the preferred syntax for all new templates.
-*   If both `domain` and `extension` are set, **the domain property takes precedence**.
-*   The older `key="LLL:EXT:..."` and `extension` arguments are still supported for
-    backward compatibility.
+*   If both `domain` and `extensionName` are set, **the domain property takes
+    precedence**.
+*   The older `key="LLL:EXT:..."` and `extensionName` arguments are still
+    supported for backward compatibility.
 
 ..  tip::
     Run the console command to list all translation domains and their language
@@ -135,7 +136,7 @@ The default language file must be located in
 
 ..  versionchanged:: 14.0
     The translation domain syntax is now the recommended way
-    to reference labels. The `extension` argument still works for
+    to reference labels. The `extensionName` argument still works for
     backward compatibility.
 
 ..  _typo3-fluid-translate-example-key-full:
@@ -299,7 +300,7 @@ Arguments of the f:translate ViewHelper
 
 ..  versionadded:: 14.0
     The `domain` argument was added. It selects a **translation domain**
-    and should be preferred over `extension` or `extensionName`.
+    and should be preferred over `extensionName`.
     When both are given, `domain` takes precedence.
 
 ..  typo3:viewhelper:: translate
